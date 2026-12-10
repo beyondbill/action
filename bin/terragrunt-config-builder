@@ -995,10 +995,12 @@ def generate_terrateam_config(
         deps = all_dependencies.get(dir_path, {})
 
         # Build file_patterns list. Terragrunt unit directories contain
-        # terragrunt.hcl (not raw *.tf/*.tfvars), so only track that here;
-        # the actual module .tf files are tracked via resolved terraform.source.
+        # terragrunt.hcl (not raw *.tf/*.tfvars), so only track that here
+        # plus the provider lock file; the actual module .tf files are
+        # tracked via resolved terraform.source.
         file_patterns = [
             "${DIR}/terragrunt.hcl",
+            "${DIR}/.terraform.lock.hcl",
         ]
 
         # Add parent config files (includes). Sort for deterministic output.
